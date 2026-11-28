@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/lib/sales/**'
       - 'tests/promotion-*.test.mjs'
+      - 'tests/advisor-promotion-*.test.mjs'
       - '.github/workflows/sales-promotion-tests.yml'
   workflow_dispatch:
 
@@ -21,4 +22,4 @@ jobs:
         with:
           node-version: '22'
       - name: Execute synthetic promotion tests
-        run: node --test tests/promotion-*.test.mjs
+        run: node --test tests/promotion-*.test.mjs tests/advisor-promotion-*.test.mjs
