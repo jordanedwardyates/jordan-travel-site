@@ -6,6 +6,7 @@ import JourneyCard from "@/components/JourneyCard";
 import SectionHeading from "@/components/SectionHeading";
 import TextLink from "@/components/TextLink";
 import { getJourneyBySlug, getPublishedJourneys } from "@/lib/journeys";
+import { jsonLdString } from "@/lib/json-ld";
 
 export const revalidate = 300;
 
@@ -105,7 +106,7 @@ export default async function JourneyPage({ params }: Props) {
     <section className="px-6 py-14 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(journeyJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(journeyJsonLd) }}
       />
       <div className="mx-auto max-w-4xl">
         <TextLink href="/journeys" className="text-sm">
@@ -115,10 +116,12 @@ export default async function JourneyPage({ params }: Props) {
           kicker={`${journey.region} · ${journey.dates}`}
           title={journey.routeTitle}
           align="left"
+          as="h1"
           className="mt-8"
         />
         <div className="mt-8">
-          <JourneyCard journey={journey} />
+          {/* The h1 above already names this sailing; the card's own title is the h2. */}
+          <JourneyCard journey={journey} headingLevel="h2" />
         </div>
         <div className="mt-10 flex flex-col items-center gap-4 text-center">
           <Button href={`/?journey=${journey.id}#request-a-quote`}>

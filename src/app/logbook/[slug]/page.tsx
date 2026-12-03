@@ -114,6 +114,7 @@ export default async function LogbookEntryPage({ params }: Props) {
           kicker={`${entry.region} · ${entry.date} · ${entry.readingMinutes} min read`}
           title={entry.title}
           align="left"
+          as="h1"
           className="mt-8"
         />
         {body}

@@ -4,9 +4,11 @@ import JourneyCard from "@/components/JourneyCard";
 import SectionHeading from "@/components/SectionHeading";
 import TextLink from "@/components/TextLink";
 import { getPublishedJourneys } from "@/lib/journeys";
+import { jsonLdString } from "@/lib/json-ld";
 
 export const revalidate = 300;
 
+const BASE_URL = "https://www.bonvtravelcompany.com";
 const JOURNEYS_DESCRIPTION =
   "Every sailing currently quoted — dates, negotiated fares, and Jordan's honest read on each.";
 
@@ -32,12 +34,60 @@ export const metadata: Metadata = {
 export default async function JourneysPage() {
   const journeys = await getPublishedJourneys(50);
 
+  // The index as a CollectionPage listing each journey's own page, plus a
+  // breadcrumb trail, so search engines read it as the hub for /journeys/*.
+  const listed = journeys.filter((j) => j.slug);
+  const journeysJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${BASE_URL}/journeys#page`,
+        url: `${BASE_URL}/journeys`,
+        name: "Journeys — recently quoted sailings",
+        description: JOURNEYS_DESCRIPTION,
+        inLanguage: "en-US",
+        isPartOf: { "@id": `${BASE_URL}/#website` },
+        publisher: { "@id": `${BASE_URL}/#organization` },
+        ...(listed.length > 0 && {
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: listed.length,
+            itemListElement: listed.map((j, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              url: `${BASE_URL}/journeys/${j.slug}`,
+              name: j.routeTitle,
+            })),
+          },
+        }),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Journeys",
+            item: `${BASE_URL}/journeys`,
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <section className="px-6 py-14 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(journeysJsonLd) }}
+      />
       <div className="mx-auto max-w-4xl">
         <SectionHeading
           kicker="Journeys"
           title="Every sailing currently quoted"
+          as="h1"
         />
         <p className="mx-auto mt-6 max-w-[52ch] text-center font-serif text-lg leading-relaxed text-aegean-ink">
           The full ledger &mdash; dates, negotiated fares, and my honest read
@@ -48,7 +98,11 @@ export default async function JourneysPage() {
           <>
             <div className="mt-10 space-y-8">
               {journeys.map((journey) => (
-                <JourneyCard key={journey.id} journey={journey} />
+                <JourneyCard
+                  key={journey.id}
+                  journey={journey}
+                  headingLevel="h2"
+                />
               ))}
             </div>
             <p className="mt-6 text-center text-xs leading-relaxed text-aegean-ink">
@@ -65,7 +119,11 @@ export default async function JourneysPage() {
                 Write to me in the meantime and I&rsquo;ll send you the
                 sailings currently worth your attention.
               </p>
-              <TextLink href="/quote" className="mt-5 inline-block text-sm">
+              {/* Straight to the form — /quote is only a redirect to this. */}
+              <TextLink
+                href="/#request-a-quote"
+                className="mt-5 inline-block text-sm"
+              >
                 Request a quote &rarr;
               </TextLink>
             </div>
