@@ -2,8 +2,10 @@ import Link from "next/link";
 
 import Rule from "./Rule";
 
+// Root-relative on purpose: a bare "#about" only works on the home page, so
+// from /journeys or /logbook it pointed at an anchor that isn't there.
 const NAV_LINKS = [
-  { href: "#about", label: "About Jordan" },
+  { href: "/#about", label: "About Jordan" },
   { href: "/journeys", label: "Journeys" },
   { href: "/logbook", label: "The Logbook" },
 ];
@@ -30,20 +32,20 @@ export default function SiteHeader() {
             className="flex items-center gap-6 text-sm sm:gap-8"
           >
             {NAV_LINKS.map(({ href, label }) => (
-              <a
+              <Link
                 key={href}
                 href={href}
                 className="font-serif text-xs uppercase tracking-[0.15em] text-aegean-ink transition-colors hover:text-deep-harbor"
               >
                 {label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#request-a-quote"
+            <Link
+              href="/#request-a-quote"
               className="font-serif text-xs uppercase tracking-[0.15em] text-deep-harbor underline decoration-compass-gold/70 underline-offset-4 hover:decoration-compass-gold"
             >
               Request a Quote
-            </a>
+            </Link>
           </nav>
         </div>
         <Rule variant="double" className="mt-6" />

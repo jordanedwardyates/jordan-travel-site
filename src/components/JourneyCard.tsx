@@ -66,7 +66,14 @@ function parsePrice(display: string): number | null {
 }
 
 /** A quoted sailing set as a ledger entry / travel dossier, not a product tile. */
-export default function JourneyCard({ journey }: { journey: Journey }) {
+export default function JourneyCard({
+  journey,
+  headingLevel: Heading = "h3",
+}: {
+  journey: Journey;
+  /** Match the page's outline: "h2" where the page title is the h1, "h3" under an h2 section. */
+  headingLevel?: "h2" | "h3";
+}) {
   const j = journey;
   // Lands on the quote form with this sailing preselected.
   const inquiryHref = `/?journey=${j.id}#request-a-quote`;
@@ -111,7 +118,7 @@ export default function JourneyCard({ journey }: { journey: Journey }) {
             {j.region} <span aria-hidden="true">&middot;</span>{" "}
             <span className="oldstyle-nums">{j.dates}</span>
           </p>
-          <h3 className="mt-1.5 font-serif text-2xl tracking-tight sm:text-3xl">
+          <Heading className="mt-1.5 font-serif text-2xl tracking-tight sm:text-3xl">
             {j.slug ? (
               <Link
                 href={`/journeys/${j.slug}`}
@@ -122,7 +129,7 @@ export default function JourneyCard({ journey }: { journey: Journey }) {
             ) : (
               j.routeTitle
             )}
-          </h3>
+          </Heading>
           <p className="mt-1 text-sm text-aegean-ink">
             &ldquo;{j.voyageTitle}&rdquo; &middot; {j.ship}, {j.cruiseLine}
           </p>

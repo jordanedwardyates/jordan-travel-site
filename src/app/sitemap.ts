@@ -5,8 +5,12 @@ import { LOGBOOK_ENTRIES } from "@/lib/logbook";
 
 const BASE_URL = "https://www.bonvtravelcompany.com";
 
+// lastModified is only given where we hold a real date (Logbook publish
+// dates). The home page and journey pages change with the database and carry
+// no timestamp here — stamping them "now" on every request would make every
+// URL look freshly changed all the time, which teaches crawlers to ignore the
+// field, so it is left out rather than faked.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   // Newest Logbook essay stamps the index's lastModified.
   const latestLogbook = LOGBOOK_ENTRIES.reduce(
     (latest, e) => (e.datePublished > latest ? e.datePublished : latest),
@@ -16,19 +20,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
-      lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${BASE_URL}/journeys`,
-      lastModified: now,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: `${BASE_URL}/logbook`,
-      lastModified: latestLogbook || now,
+      ...(latestLogbook && { lastModified: latestLogbook }),
       changeFrequency: "weekly",
       priority: 0.6,
     },

@@ -14,6 +14,19 @@ const nextConfig: NextConfig = {
   // Shareable short links for social bios, signatures, and QR codes.
   async redirects() {
     return [
+      // One canonical host. Vercel serves bonvtravelcompany.com and
+      // www.bonvtravelcompany.com as two live copies of the site (no redirect
+      // between them), while every canonical tag, sitemap URL and JSON-LD id
+      // names www. Folding the bare domain into www with a permanent redirect
+      // keeps links and ranking signals on one address. /api is excluded so a
+      // webhook or cron pointed at the bare domain isn't turned into a
+      // redirect that senders may not follow.
+      {
+        source: "/:path((?!api(?:/|$)).*)",
+        has: [{ type: "host", value: "bonvtravelcompany.com" }],
+        destination: "https://www.bonvtravelcompany.com/:path",
+        permanent: true,
+      },
       { source: "/stamped", destination: "/#dispatch", permanent: false },
       { source: "/quote", destination: "/#request-a-quote", permanent: false },
     ];

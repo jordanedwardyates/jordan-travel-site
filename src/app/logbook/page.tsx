@@ -29,8 +29,7 @@ export const metadata: Metadata = {
 
 // A Blog node listing every essay, so search engines read the Logbook as one
 // editorial hub and can surface individual pieces from the index.
-const blogJsonLd = {
-  "@context": "https://schema.org",
+const blogNode = {
   "@type": "Blog",
   "@id": `${BASE_URL}/logbook`,
   name: "The Logbook",
@@ -54,15 +53,38 @@ const blogJsonLd = {
   })),
 };
 
+const logbookJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    blogNode,
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "The Logbook",
+          item: `${BASE_URL}/logbook`,
+        },
+      ],
+    },
+  ],
+};
+
 export default function LogbookPage() {
   return (
     <section className="px-6 py-14 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(logbookJsonLd) }}
       />
       <div className="mx-auto max-w-4xl">
-        <SectionHeading kicker="The Logbook" title="Field notes from the water" />
+        <SectionHeading
+          kicker="The Logbook"
+          title="Field notes from the water"
+          as="h1"
+        />
         <p className="mx-auto mt-6 max-w-[52ch] text-center font-serif text-lg leading-relaxed text-aegean-ink">
           Essays and guides on where to sail and when &mdash; the reading I&rsquo;d
           hand a client before we ever talk fares.
@@ -75,9 +97,9 @@ export default function LogbookPage() {
                 <p className="text-kicker font-medium uppercase text-compass-gold">
                   {entry.region} &middot; {entry.date}
                 </p>
-                <h3 className="mt-3 font-serif text-2xl tracking-tight text-deep-harbor group-hover:underline group-hover:decoration-compass-gold/60 group-hover:underline-offset-4">
+                <h2 className="mt-3 font-serif text-2xl tracking-tight text-deep-harbor group-hover:underline group-hover:decoration-compass-gold/60 group-hover:underline-offset-4">
                   {entry.title}
-                </h3>
+                </h2>
                 <p className="mt-3 max-w-[62ch] font-serif text-base leading-relaxed text-aegean-ink">
                   {entry.dek}
                 </p>
