@@ -127,7 +127,14 @@ export default function JourneyCard({
             )}
           </Heading>
           <p className="mt-1 text-sm text-aegean-ink">
-            &ldquo;{j.voyageTitle}&rdquo; &middot; {j.ship}, {j.cruiseLine}
+            {/* Some quotes carry no official voyage name, only the route.
+                Printing the route twice reads as a mistake, so the quoted
+                name appears only when it says something the title doesn't. */}
+            {j.voyageTitle.trim().toLowerCase() !==
+              j.routeTitle.trim().toLowerCase() && (
+              <>&ldquo;{j.voyageTitle}&rdquo; &middot; </>
+            )}
+            {j.ship}, {j.cruiseLine}
           </p>
           <p className="mt-1.5 text-sm text-aegean-ink oldstyle-nums">
             {j.nights} nights &middot; {j.stateroom}
