@@ -5,29 +5,28 @@ import ChartTexture from "@/components/ChartTexture";
 import EmailSignupForm from "@/components/EmailSignupForm";
 import JourneyCard from "@/components/JourneyCard";
 import PassportStamp from "@/components/PassportStamp";
+import QuoteCarousel from "@/components/QuoteCarousel";
 import QuoteRequestForm from "@/components/QuoteRequestForm";
 import SectionHeading from "@/components/SectionHeading";
 import TextLink from "@/components/TextLink";
-import { getPublishedJourneys } from "@/lib/journeys";
-import { getFeaturedJourneys } from "@/lib/data/curation";
+import { getPublicJourneys } from "@/lib/data/public-journeys";
 
 // Re-render at most every 5 minutes so published journeys stay fresh.
 export const revalidate = 300;
 
+/** How many sailings get the full dossier card before the rest rotate. */
+const LEAD_COUNT = 3;
+
 export default async function Home() {
   // Curated sailings (approved from /internal/quotes) lead; the legacy
   // hand-written journeys fill in behind them so the section never runs
-  // dry while curation is still new. Once enough sailings are featured,
-  // the legacy fallback naturally stops contributing anything.
-  const [featured, legacy] = await Promise.all([
-    getFeaturedJourneys(6),
-    getPublishedJourneys(6),
-  ]);
-  const seen = new Set(featured.map((j) => j.id));
-  const journeys = [...featured, ...legacy.filter((j) => !seen.has(j.id))].slice(
-    0,
-    6
-  );
+  // dry. The first few are set as full cards; the rest rotate beneath as
+  // "quoted for other guests". A lone leftover isn't worth a carousel, so
+  // it simply joins the full cards.
+  const journeys = await getPublicJourneys(12);
+  const useCarousel = journeys.length >= LEAD_COUNT + 2;
+  const lead = useCarousel ? journeys.slice(0, LEAD_COUNT) : journeys;
+  const others = useCarousel ? journeys.slice(LEAD_COUNT) : [];
   const journeyOptions = journeys.map((j) => ({
     id: j.id,
     label: `${j.routeTitle} — ${j.dates}`,
@@ -147,10 +146,25 @@ export default async function Home() {
           {journeys.length > 0 ? (
             <>
               <div className="mt-10 space-y-8">
-                {journeys.map((journey) => (
+                {lead.map((journey) => (
                   <JourneyCard key={journey.id} journey={journey} />
                 ))}
               </div>
+
+              {others.length > 0 && (
+                <div className="mt-16">
+                  <SectionHeading
+                    kicker="For Other Guests"
+                    title="Also quoted this season"
+                  />
+                  <p className="mx-auto mt-5 max-w-[52ch] text-center font-serif text-lg leading-relaxed text-aegean-ink">
+                    Sailings I have priced for other travellers lately. Their
+                    names stay with me, but the savings come to you.
+                  </p>
+                  <QuoteCarousel journeys={others} />
+                </div>
+              )}
+
               <p className="mt-6 text-center text-xs leading-relaxed text-aegean-ink">
                 Recently quoted examples. Pricing and availability are subject
                 to change.

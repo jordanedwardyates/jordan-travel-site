@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 import JourneyCard from "@/components/JourneyCard";
 import SectionHeading from "@/components/SectionHeading";
 import TextLink from "@/components/TextLink";
-import { getPublishedJourneys } from "@/lib/journeys";
+import { getPublicJourneys } from "@/lib/data/public-journeys";
 import { jsonLdString } from "@/lib/json-ld";
 
 export const revalidate = 300;
 
 const BASE_URL = "https://www.bonvtravelcompany.com";
 const JOURNEYS_DESCRIPTION =
-  "Every sailing currently quoted — dates, negotiated fares, and Jordan's honest read on each.";
+  "A selection of recently quoted sailings, with dates, negotiated fares, and Jordan's honest read on each.";
 
 export const metadata: Metadata = {
   title: "Journeys",
@@ -32,7 +32,9 @@ export const metadata: Metadata = {
 };
 
 export default async function JourneysPage() {
-  const journeys = await getPublishedJourneys(50);
+  // The same list the home page draws from: curated sailings first, the
+  // legacy hand-written journeys behind them.
+  const journeys = await getPublicJourneys(50);
 
   // The index as a CollectionPage listing each journey's own page, plus a
   // breadcrumb trail, so search engines read it as the hub for /journeys/*.
@@ -86,12 +88,12 @@ export default async function JourneysPage() {
       <div className="mx-auto max-w-4xl">
         <SectionHeading
           kicker="Journeys"
-          title="Every sailing currently quoted"
+          title="Recently quoted sailings"
           as="h1"
         />
         <p className="mx-auto mt-6 max-w-[52ch] text-center font-serif text-lg leading-relaxed text-aegean-ink">
-          The full ledger &mdash; dates, negotiated fares, and my honest read
-          on each.
+          A selection from the ledger: dates, negotiated fares, and my honest
+          read on each.
         </p>
 
         {journeys.length > 0 ? (

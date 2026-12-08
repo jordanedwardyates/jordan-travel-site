@@ -35,6 +35,285 @@ function Lead({ children }: { children: ReactNode }) {
  * src/lib/logbook.ts; this holds only the prose.
  */
 export const LOGBOOK_BODIES: Record<string, ReactNode> = {
+  "scenic-or-cultural-two-kinds-of-voyage": (
+    <>
+      <Lead>
+        Two ships can sail for the same number of nights and deliver opposite
+        holidays. On one, the best hours are spent at the rail while a glacier
+        slides past and nobody speaks. On the other, the ship is simply the most
+        comfortable way to wake up beside a different old city each morning. I
+        think of the first as a scenic voyage and the second as a cultural one.
+        Most itineraries lean one way, most travellers do too, and the trips that
+        disappoint are usually the ones where the two leanings did not match.
+      </Lead>
+
+      <H>What makes a voyage scenic</H>
+      <P>
+        On a scenic voyage the destination is the passage itself. Alaska&rsquo;s
+        Inside Passage, the Norwegian fjords, Antarctica, Greenland, the Chilean
+        fjords, New Zealand&rsquo;s Fiordland: in all of them the days marked
+        &ldquo;scenic cruising&rdquo; are not gaps in the schedule. They are the
+        schedule. The towns are few and small, the wildlife keeps its own hours,
+        and the weather has a vote in what you see.
+      </P>
+
+      <H>What makes a voyage cultural</H>
+      <P>
+        On a cultural voyage the ports are the point. The Mediterranean, the
+        Baltic capitals, Japan, the British Isles and very nearly every river in
+        Europe belong here. A day is a city, a ruin, a market, a museum and a
+        long lunch, and the hours at sea are the punctuation between them. You
+        come home knowing more than when you left, and usually a little tired.
+      </P>
+
+      <H>How the choice changes the ship</H>
+      <P>
+        This is the part most people do not expect. The same ship can be right
+        for one kind of voyage and wrong for the other. On a scenic itinerary a
+        veranda earns its keep, because the scenery arrives at five in the
+        morning and does not wait for you to dress. Open deck space and a forward
+        observation lounge matter more than a theatre, and a naturalist on board
+        matters more than a cruise director.
+      </P>
+      <P>
+        On a cultural itinerary the room matters less and the timetable matters
+        more. How many hours the ship stays, how late it sails, and where exactly
+        it ties up will shape the week far more than the size of the suite. I
+        would sooner put a client in a smaller room on a ship that stays until
+        ten at night than in a larger one that sails at five.
+      </P>
+
+      <H>How it changes the calendar</H>
+      <P>
+        Scenic regions keep short seasons, set by light and ice. Alaska runs from
+        roughly May to September. Antarctica is a November to March affair. The
+        Norwegian fjords are at their gentlest in summer. Cultural regions are
+        more forgiving, and often better at the edges: the Mediterranean in late
+        spring and early autumn is cooler, quieter and kinder to anyone planning
+        to walk.
+      </P>
+
+      <H>Most good voyages are a blend</H>
+      <P>
+        Few itineraries are purely one thing. Norway gives you fjords and Bergen.
+        Japan gives you temples and the Seto Inland Sea. A week on the Danube
+        gives you Vienna, and also the Wachau Valley sliding past before lunch.
+        The useful question is not which category a voyage belongs to. It is
+        which way you want the balance to tip, and whether the ship and the dates
+        have been chosen to tip it.
+      </P>
+
+      <H>The question I ask</H>
+      <P>
+        When a client is undecided I ask one thing. Picture the best hour of the
+        trip: are you on the ship, or off it? If you are on deck with a coffee in
+        front of a wall of blue ice, you want a scenic voyage, and I will go
+        looking for the itinerary with the most time in narrow water. If you are
+        at a table in a square with nowhere to be until evening, you want a
+        cultural one, and I will go looking for the ship that stays late.
+      </P>
+
+      <P>
+        I have written about each in more detail:{" "}
+        <TextLink href="/logbook/scenic-voyages-when-the-ship-is-the-best-seat">
+          scenic voyages
+        </TextLink>{" "}
+        and{" "}
+        <TextLink href="/logbook/cultural-voyages-when-the-port-is-the-point">
+          cultural voyages
+        </TextLink>
+        . Or simply{" "}
+        <TextLink href="/journeys">see what I have quoted lately</TextLink> and
+        tell me which hour you pictured.
+      </P>
+    </>
+  ),
+  "scenic-voyages-when-the-ship-is-the-best-seat": (
+    <>
+      <Lead>
+        On a scenic voyage the destination does not wait at the end of a gangway.
+        It passes the ship, or the ship passes through it, and the best seat is
+        often your own veranda at an hour when the lounges are empty. That
+        changes what is worth paying for. It also changes how an itinerary should
+        be read, because the lines that matter most are usually the quietest ones
+        on the page.
+      </Lead>
+
+      <H>Read the itinerary for the water, not the towns</H>
+      <P>
+        Cruise lines print the ports in bold and the scenic cruising in a quiet
+        line beneath: Hubbard Glacier, Tracy Arm, the Inside Passage,
+        Geirangerfjord, the Chilean fjords. Those lines are the voyage. Two
+        Alaska sailings that call at the same three towns can differ entirely in
+        which ice they see, and for how long.
+      </P>
+      <P>
+        Glacier Bay is the clearest example. It is a national park, and the Park
+        Service admits only a small number of ships each day, so many itineraries
+        do not include it at all. Whether yours does is worth knowing before you
+        compare a single fare.
+      </P>
+
+      <H>Size decides how close you get</H>
+      <P>
+        A smaller ship can enter narrower arms, turn in tighter water and linger
+        where a larger one must keep moving. In Antarctica the principle is
+        written down. Under the rules the expedition operators follow, no more
+        than a hundred guests may be ashore at one landing site at a time, and
+        ships carrying more than five hundred do not land their guests at all. On
+        a ship of fewer than two hundred there is little waiting, and most days
+        bring two outings. On a ship of four hundred and fifty you take turns,
+        and the turns are longer. On a ship of a thousand you look from the rail.
+      </P>
+
+      <H>When the veranda is worth it</H>
+      <P>
+        On a city-heavy itinerary I often tell clients to save the money, because
+        they will be ashore all day and asleep by eleven. On a scenic voyage I
+        say the opposite. The fjord at five in the morning, seen in a robe with
+        the door open, is the memory people bring home, and it is not available
+        from an inside room. Which side of the ship matters less than people
+        fear. In front of a glacier a good captain turns the ship slowly so that
+        both sides have their time, and in a fjord there is a wall on either
+        hand.
+      </P>
+
+      <H>Light, season and weather</H>
+      <P>
+        At these latitudes the summer light lasts late into the evening, which
+        means the scenery keeps hours a city does not. It is also why the seasons
+        are short. And the weather is part of the bargain: fog can close a fjord,
+        and ice can turn a ship back from a glacier it was promised. I look for
+        itineraries with more than one scenic day, so that a lost morning is a
+        disappointment and not the whole trip.
+      </P>
+
+      <H>Who it suits</H>
+      <P>
+        Scenic voyages suit people who are content to watch. They suit
+        photographers, readers, and anyone who finds a sea day restful and not
+        empty. They are very good for families of several generations, because a
+        view can be shared at any walking pace.
+      </P>
+      <P>
+        They suit less well the traveller who wants a new city every morning. The
+        towns on these routes are small, some exist largely for the ships, and on
+        a busy day several ships arrive at once. If that sounds like you, you may
+        be happier on{" "}
+        <TextLink href="/logbook/cultural-voyages-when-the-port-is-the-point">
+          a cultural voyage
+        </TextLink>
+        , and it is better to find that out now.
+      </P>
+
+      <P>
+        If you are weighing Alaska against Norway, or wondering whether the ice
+        is worth the journey,{" "}
+        <TextLink href="/journeys">see what I have quoted lately</TextLink> and
+        tell me what you hope to see from the rail. The{" "}
+        <TextLink href="/logbook/scenic-or-cultural-two-kinds-of-voyage">
+          short guide to choosing between the two
+        </TextLink>{" "}
+        is a good place to start.
+      </P>
+    </>
+  ),
+  "cultural-voyages-when-the-port-is-the-point": (
+    <>
+      <Lead>
+        On a cultural voyage the ship is how you arrive, not why you came. The
+        point is the city, the ruin, the market and the long lunch, and the
+        ship&rsquo;s task is to deliver you to them rested and collect you again
+        without fuss. Judged that way, the things worth comparing are not the
+        ones in the brochure. They are the timetable, the pier, and the number of
+        people stepping off beside you.
+      </Lead>
+
+      <H>Count the hours, not the ports</H>
+      <P>
+        Seven ports in seven days sounds generous. But a call from eight until
+        five, with a tender ride at each end, can leave five useful hours ashore,
+        and a week of those is a week of glimpses. I read arrival and departure
+        times before I read anything else. A ship that sails at ten at night lets
+        you have dinner in the old town, which around the Mediterranean is when a
+        place is most itself. An overnight stay is better still. Fewer ports and
+        longer days nearly always make the richer trip.
+      </P>
+
+      <H>The port on the page is not always the city</H>
+      <P>
+        Rome&rsquo;s port is Civitavecchia, an hour or more from the Forum.
+        Florence is reached from Livorno, and the drive is longer. The ship that
+        promises Paris ties up in Normandy. None of this is a reason to avoid
+        those sailings, but it changes what a day can hold, and it is better to
+        know before you plan one.
+      </P>
+      <P>
+        Venice is the clearest case. Since 2021 the larger ships no longer sail
+        past St. Mark&rsquo;s. They berth on the mainland or in another port
+        altogether, and only the smallest vessels still tie up in the city
+        itself. River ships have the opposite habit. They usually moor in the
+        middle of town, and you walk off the gangway into the old quarter, which
+        is one reason a river is the purest form of this kind of travel.
+      </P>
+
+      <H>Why a smaller ship helps</H>
+      <P>
+        Some of the best harbours are simply small. A ship of a few hundred
+        guests can berth where a ship of four thousand must anchor off or stay
+        away, and it puts a few hundred people into a town and not several
+        thousand. That matters more each year. Places such as Dubrovnik and
+        Santorini now limit how many cruise visitors may arrive in a day, and the
+        quieter ports are quiet partly because the largest ships cannot use them.
+      </P>
+
+      <H>A guide in the morning, the afternoon to yourself</H>
+      <P>
+        A cultural voyage is improved by whoever explains it. A good lecturer on
+        board, or a guide who knows why the street bends where it does, turns a
+        pleasant walk into something you will remember. But the guided day can be
+        overdone. The pattern I suggest most often is one well-chosen tour in the
+        morning and the afternoon left empty, because the hour nobody planned is
+        frequently the one people talk about afterwards.
+      </P>
+
+      <H>When to go</H>
+      <P>
+        Go at the edges if you can. Late spring and early autumn bring gentler
+        heat and lighter crowds to most of the Mediterranean, and the light is
+        better for it. I have set out the reasoning for one corner of that sea in{" "}
+        <TextLink href="/logbook/when-to-sail-the-greek-islands">
+          when to sail the Greek islands
+        </TextLink>
+        .
+      </P>
+
+      <H>Who it suits</H>
+      <P>
+        Cultural voyages suit the curious: people who read about a place before
+        they arrive and are happy to walk. They suit less well anyone who mainly
+        wants to rest. Seven early mornings in a row is work, however agreeable,
+        and I usually look for an itinerary with a sea day in the middle so the
+        week has somewhere to breathe. If the sea day appeals more than the
+        ports, you may be{" "}
+        <TextLink href="/logbook/scenic-voyages-when-the-ship-is-the-best-seat">
+          a scenic traveller
+        </TextLink>{" "}
+        at heart.
+      </P>
+
+      <P>
+        Tell me the two or three places you most want to stand in, and I will
+        find the ship that gives you the longest day in each.{" "}
+        <TextLink href="/journeys">See what I have quoted lately</TextLink>, or
+        start with{" "}
+        <TextLink href="/logbook/scenic-or-cultural-two-kinds-of-voyage">
+          the short guide to choosing between the two
+        </TextLink>
+        .
+      </P>
+    </>
+  ),
   "river-vs-ocean-how-to-choose": (
     <>
       <Lead>
