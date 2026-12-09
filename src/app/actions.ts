@@ -102,9 +102,40 @@ export async function submitQuoteRequest(
     }
   }
 
+  // The sailing picked in the form can be either kind of row. The site shows
+  // legacy `journeys` and curated `voyages` side by side, and quote_requests
+  // has a separate foreign key for each. A voyage id written to journey_id
+  // violates that key and the whole inquiry is rejected, so work out which
+  // table the id belongs to and file it in the matching column. An id that
+  // matches neither (a sailing retired since the page was rendered) is
+  // dropped; the label still records what the visitor chose.
+  let selectedVoyageId: string | null = null;
+  if (journeyId) {
+    try {
+      const lookup = createPublicClient();
+      const { data: legacy } = await lookup
+        .from("journeys")
+        .select("id")
+        .eq("id", journeyId)
+        .maybeSingle();
+      if (!legacy) {
+        const { data: curated } = await lookup
+          .from("voyages")
+          .select("id")
+          .eq("id", journeyId)
+          .maybeSingle();
+        selectedVoyageId = curated?.id ?? null;
+        journeyId = null;
+      }
+    } catch (err) {
+      console.error("Quote request sailing lookup failed:", err);
+      journeyId = null;
+    }
+  }
+
   try {
     const supabase = createPublicClient();
-    const { error } = await supabase.from("quote_requests").insert({
+    const row = {
       name,
       email,
       phone: phone || null,
@@ -112,8 +143,22 @@ export async function submitQuoteRequest(
       journey_label: journeyLabel,
       message,
       source_campaign_id: sourceCampaignId,
-      voyage_id: voyageId,
-    });
+      // Campaign attribution wins when both are present; the label above
+      // still says which sailing was picked.
+      voyage_id: voyageId ?? selectedVoyageId,
+    };
+    let { error } = await supabase.from("quote_requests").insert(row);
+    // 23503 = foreign key violation. A reference that went stale between the
+    // lookup and the insert must never cost Jordan the inquiry: keep the
+    // person, the message and the label, and drop only the links.
+    if (error?.code === "23503") {
+      ({ error } = await supabase.from("quote_requests").insert({
+        ...row,
+        journey_id: null,
+        voyage_id: null,
+        source_campaign_id: null,
+      }));
+    }
     if (error) throw error;
     return { status: "success" };
   } catch (err) {

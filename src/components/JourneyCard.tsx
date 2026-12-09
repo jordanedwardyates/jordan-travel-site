@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { parsePrice } from "@/lib/data/voyage-format";
+
 import TextLink from "./TextLink";
 
 export type Journey = {
@@ -57,12 +59,6 @@ function RouteStrip({ portCount }: { portCount: number }) {
       ))}
     </svg>
   );
-}
-
-/** "$9,480" → 9480; null when the display string has no clean number. */
-function parsePrice(display: string): number | null {
-  const digits = display.replace(/[^0-9]/g, "");
-  return digits.length > 0 ? parseInt(digits, 10) : null;
 }
 
 /** A quoted sailing set as a ledger entry / travel dossier, not a product tile. */
@@ -131,7 +127,14 @@ export default function JourneyCard({
             )}
           </Heading>
           <p className="mt-1 text-sm text-aegean-ink">
-            &ldquo;{j.voyageTitle}&rdquo; &middot; {j.ship}, {j.cruiseLine}
+            {/* Some quotes carry no official voyage name, only the route.
+                Printing the route twice reads as a mistake, so the quoted
+                name appears only when it says something the title doesn't. */}
+            {j.voyageTitle.trim().toLowerCase() !==
+              j.routeTitle.trim().toLowerCase() && (
+              <>&ldquo;{j.voyageTitle}&rdquo; &middot; </>
+            )}
+            {j.ship}, {j.cruiseLine}
           </p>
           <p className="mt-1.5 text-sm text-aegean-ink oldstyle-nums">
             {j.nights} nights &middot; {j.stateroom}

@@ -68,6 +68,14 @@ body {
   outline-offset: 2px;
 }
 
+/* Carousel track: keep the scroll (and the swipe), lose the scrollbar chrome. */
+.quiet-scroll {
+  scrollbar-width: none;
+}
+.quiet-scroll::-webkit-scrollbar {
+  display: none;
+}
+
 /* Popup motion — quiet and papery, never springy. The card settles like
    a letter laid on a desk; the success mark lands like a rubber stamp:
    fast approach, one soft press, done. Guarded for reduced motion. */

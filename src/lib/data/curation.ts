@@ -26,6 +26,7 @@ import {
   cleanTitle,
   derivePortCount,
   formatDateRange,
+  isPastCutoff,
   money,
   shortPort,
 } from "@/lib/data/voyage-format";
@@ -235,6 +236,17 @@ export async function listCuratedVoyages(): Promise<CuratedVoyage[]> {
 }
 
 /**
+ * The chip beside the fare. A short bonus ("$500 onboard credit") is worth
+ * printing as written; anything longer is an internal breakdown, so the card
+ * just says a bonus is included.
+ */
+function priceNoteFor(agencyBonus: string | null): string | undefined {
+  const bonus = agencyBonus?.trim();
+  if (!bonus) return undefined;
+  return bonus.length <= 44 ? bonus : "agency bonus included";
+}
+
+/**
  * The curated front-page sailings, read through the ANON client against
  * `website_featured_voyages` — a security_invoker view built for exactly
  * this: it joins homepage_features (active, unexpired) to its voyage and
@@ -261,13 +273,25 @@ export async function getFeaturedJourneys(limit = 6): Promise<Journey[]> {
         // here, so it's dropped rather than shown as a card with no price.
         if (r.my_price === null || !r.jordans_take?.trim()) return null;
 
+        // A sailing that has departed, or is inside the cutoff where it can
+        // no longer be sold, comes off the public site by itself. The feature
+        // row stays for the desk; this just means the front page can't go
+        // stale because nobody remembered to unfeature something.
+        if (isPastCutoff(r.embarkation_date)) return null;
+
         const their = money(r.their_price === null ? null : Number(r.their_price));
         const yours = money(Number(r.my_price));
         if (!yours) return null;
 
+        // "Seattle to Seattle" tells the reader nothing; a sailing that ends
+        // where it began is a round trip and should say so.
+        const from = shortPort(r.embark_port);
+        const to = shortPort(r.disembark_port);
         const route =
-          r.embark_port && r.disembark_port
-            ? `${shortPort(r.embark_port)} to ${shortPort(r.disembark_port)}`
+          from && to
+            ? from === to
+              ? `Round trip from ${from}`
+              : `${from} to ${to}`
             : cleanTitle(r.official_voyage_title);
 
         const journey: Journey = {
@@ -286,7 +310,7 @@ export async function getFeaturedJourneys(limit = 6): Promise<Journey[]> {
           roomSize: r.size_display ?? undefined,
           theirPrice: their ?? yours,
           yourPrice: yours,
-          priceNote: r.agency_bonus ? "agency bonus included" : undefined,
+          priceNote: priceNoteFor(r.agency_bonus),
           jordansTake: r.jordans_take.trim(),
           availabilityNote:
             r.availability_status === "guarantee"

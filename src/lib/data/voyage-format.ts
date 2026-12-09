@@ -39,6 +39,12 @@ export function formatDateRange(
 export const money = (n: number | null) =>
   n === null || n === undefined ? null : `$${Number(n).toLocaleString("en-US")}`;
 
+/** "$9,480" → 9480; null when the display string has no clean number. */
+export function parsePrice(display: string): number | null {
+  const digits = display.replace(/[^0-9]/g, "");
+  return digits.length > 0 ? parseInt(digits, 10) : null;
+}
+
 /** "Trieste, Italy" → "Trieste" — route titles read better without the country. */
 export const shortPort = (p: string | null) => (p ?? "").split(",")[0].trim();
 
